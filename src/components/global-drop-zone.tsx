@@ -6,6 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import type { Category } from "@/lib/db/schema";
 
+function canUseDesktopDrop() {
+  if (typeof window === "undefined") return false;
+  // Phones/PWAs don't do OS file drag-and-drop; keep the overlay off there so
+  // a stuck dragenter can't freeze the whole UI.
+  return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+}
+
 export function GlobalDropZone() {
   const router = useRouter();
   const [active, setActive] = useState(false);
@@ -16,6 +23,8 @@ export function GlobalDropZone() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!canUseDesktopDrop()) return;
+
     let depth = 0;
 
     function hasFiles(e: DragEvent) {
@@ -60,6 +69,11 @@ export function GlobalDropZone() {
       void loadCategories();
     }
 
+    function clearActive() {
+      depth = 0;
+      setActive(false);
+    }
+
     async function loadCategories() {
       const res = await fetch("/api/categories", { cache: "no-store" });
       if (!res.ok) return;
@@ -72,11 +86,15 @@ export function GlobalDropZone() {
     window.addEventListener("dragover", onDragOver);
     window.addEventListener("dragleave", onDragLeave);
     window.addEventListener("drop", onDrop);
+    window.addEventListener("blur", clearActive);
+    document.addEventListener("visibilitychange", clearActive);
     return () => {
       window.removeEventListener("dragenter", onDragEnter);
       window.removeEventListener("dragover", onDragOver);
       window.removeEventListener("dragleave", onDragLeave);
       window.removeEventListener("drop", onDrop);
+      window.removeEventListener("blur", clearActive);
+      document.removeEventListener("visibilitychange", clearActive);
     };
   }, []);
 

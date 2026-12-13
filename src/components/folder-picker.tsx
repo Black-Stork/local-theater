@@ -78,7 +78,8 @@ export function FolderPicker({
         </Button>
       </div>
 
-      <Sheet open={open} onOpenChange={setOpen}>
+      {open ? (
+      <Sheet open onOpenChange={setOpen}>
         <SheetContent
           side="bottom"
           className="flex max-h-[85dvh] flex-col gap-0 rounded-t-2xl border-accent/40 p-0"
@@ -166,6 +167,7 @@ export function FolderPicker({
           </SheetFooter>
         </SheetContent>
       </Sheet>
+      ) : null}
     </>
   );
 }

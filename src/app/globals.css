@@ -119,7 +119,10 @@ html[data-theme="signal"] {
         color-mix(in oklab, #161a22 88%, var(--accent)),
         var(--background) 42%
       );
-    background-attachment: fixed;
+    /* Never use background-attachment:fixed — it makes page content
+       untappable on iOS Safari / installed PWAs while position:fixed
+       chrome (bottom nav) still receives taps. */
+    background-attachment: scroll;
     min-height: 100dvh;
   }
 }
