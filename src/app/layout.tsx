@@ -3,7 +3,6 @@ import { IBM_Plex_Mono, Outfit } from "next/font/google";
 import { GlobalDropZone } from "@/components/global-drop-zone";
 import { PwaRegister } from "@/components/pwa-register";
 import { ThemeProvider, type AccentTheme } from "@/components/theme-provider";
-import { TouchUnlock } from "@/components/touch-unlock";
 import { ensureBackgroundJobs } from "@/lib/background";
 import { getSettingsMap } from "@/lib/db";
 import "./globals.css";
@@ -72,7 +71,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider initialTheme={theme}>
-          <TouchUnlock />
           {children}
           <GlobalDropZone />
           <PwaRegister />

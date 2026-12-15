@@ -34,7 +34,6 @@ export function SettingsForm({
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [scanning, setScanning] = useState(false);
-  const [checkingShare, setCheckingShare] = useState(false);
 
   async function onSave(e: React.FormEvent) {
     e.preventDefault();
@@ -78,37 +77,6 @@ export function SettingsForm({
     }
   }
 
-  async function onCheckShare() {
-    setCheckingShare(true);
-    setMessage(null);
-    setError(null);
-    try {
-      const res = await fetch("/api/storage", { method: "POST" });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        remounted?: boolean;
-        message?: string | null;
-        downloadRoot?: string;
-      };
-      if (!res.ok || !data.ok) {
-        throw new Error(
-          data.message ||
-            "ReadySHARE is not available. Is the router online and the Mac awake?",
-        );
-      }
-      if (data.downloadRoot) setDownloadRoot(data.downloadRoot);
-      setMessage(
-        data.remounted
-          ? "ReadySHARE remounted and writable"
-          : "ReadySHARE is mounted and writable",
-      );
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Share check failed");
-    } finally {
-      setCheckingShare(false);
-    }
-  }
-
   async function onScan() {
     setScanning(true);
     setMessage(null);
@@ -136,24 +104,11 @@ export function SettingsForm({
   return (
     <form onSubmit={onSave} className="space-y-5">
       <div className="space-y-2">
-        <Label>Download folder (ReadySHARE)</Label>
+        <Label>Download folder</Label>
         <FolderPicker value={downloadRoot} onChange={setDownloadRoot} />
         <p className="text-xs text-muted-foreground">
-          Final destination after local staging. Local Bay auto-remounts Guest
-          SMB every minute while the app is running (Mac must be awake).
+          Browse folders on this Mac. Categories become subfolders under the path you pick.
         </p>
-        <p className="rounded-xl border border-border/80 bg-muted/20 px-3 py-2 font-mono text-[11px] text-muted-foreground">
-          Auto: <span className="text-accent">smb://GUEST:@readyshare/9D41DB26</span>
-        </p>
-        <Button
-          type="button"
-          variant="outline"
-          disabled={checkingShare}
-          className="h-10 w-full border-accent/40"
-          onClick={() => void onCheckShare()}
-        >
-          {checkingShare ? "Remounting…" : "Remount ReadySHARE now"}
-        </Button>
       </div>
 
       <div className="space-y-3 rounded-2xl border border-accent/30 bg-card/50 p-4">

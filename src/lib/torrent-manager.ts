@@ -24,7 +24,6 @@ import {
   type ConnectedPeerView,
   type SwarmStats,
 } from "@/lib/torrent-peers";
-import { ensureReadyShareFolders } from "@/lib/download-root";
 import {
   ensureStagingPath,
   getStagingPath,
@@ -521,11 +520,7 @@ class TorrentManager {
 
     const settings = getSettingsMap();
     const savePath = path.join(settings.downloadRoot, category.name);
-    // Downloads stage on the Mac; ReadySHARE only needs to exist for the final move.
-    const share = await ensureReadyShareFolders(settings.downloadRoot);
-    if (!share.ok) {
-      console.warn("[torrent] ReadySHARE not ready at add:", share.message);
-    }
+    fs.mkdirSync(savePath, { recursive: true });
 
     let parsedName = "Torrent";
     let infoHash: string | null = null;
@@ -594,10 +589,7 @@ class TorrentManager {
 
     const settings = getSettingsMap();
     const savePath = path.join(settings.downloadRoot, category.name);
-    const share = await ensureReadyShareFolders(settings.downloadRoot);
-    if (!share.ok) {
-      console.warn("[torrent] ReadySHARE not ready at add:", share.message);
-    }
+    fs.mkdirSync(savePath, { recursive: true });
 
     const id = uuid();
     insertTorrent({

@@ -12,7 +12,7 @@ export function AppShell({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="relative z-30 mx-auto flex min-h-dvh w-full max-w-lg flex-col px-4 pb-28 pt-6">
+    <div className="mx-auto flex min-h-dvh w-full max-w-lg flex-col px-4 pb-28 pt-6">
       <header className="mb-6 flex items-start justify-between gap-3">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
@@ -25,7 +25,7 @@ export function AppShell({
         </div>
         {action}
       </header>
-      <main className="relative z-30 flex-1">{children}</main>
+      <main className="flex-1">{children}</main>
       <MobileNav />
     </div>
   );

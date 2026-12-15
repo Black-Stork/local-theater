@@ -20,11 +20,6 @@ export async function PATCH(request: Request) {
     "speedUnlimited",
     "theme",
     "scanCron",
-    "smbHost",
-    "smbShare",
-    "smbUser",
-    "smbMountPoint",
-    "smbAutoRemount",
   ] as const;
 
   for (const key of allowed) {

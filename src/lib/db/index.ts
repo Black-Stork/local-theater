@@ -15,11 +15,6 @@ export const DEFAULT_SETTINGS = {
   theme: "ember",
   scanCron: "* * * * *",
   lastScanAt: "",
-  smbHost: "readyshare",
-  smbShare: "9D41DB26",
-  smbUser: "GUEST",
-  smbMountPoint: "/Volumes/9D41DB26",
-  smbAutoRemount: "1",
 } as const;
 
 type GlobalDb = {

@@ -2,6 +2,7 @@
 
 import { Pause, Play, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import {
@@ -59,7 +60,7 @@ export function TorrentCard({
     : `${formatBytes(torrent.downloaded)} / ${formatBytes(torrent.total)}`;
 
   return (
-    <Card className="border-accent/35 bg-card/80 shadow-none">
+    <Card className="border-accent/35 bg-card/80 shadow-none transition-transform active:scale-[0.99]">
       <CardContent className="space-y-3 p-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -89,36 +90,39 @@ export function TorrentCard({
           <div className="flex shrink-0 items-center gap-0.5">
             {canControl ? (
               isRunning ? (
-                <button
-                  type="button"
-                  className="inline-flex size-8 touch-manipulation items-center justify-center rounded-lg text-muted-foreground disabled:opacity-50"
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-muted-foreground hover:text-foreground"
                   disabled={busy}
                   onClick={() => onStop(torrent.id)}
                   aria-label="Stop download"
                 >
                   <Pause className="size-4" />
-                </button>
+                </Button>
               ) : (
-                <button
-                  type="button"
-                  className="inline-flex size-8 touch-manipulation items-center justify-center rounded-lg text-muted-foreground disabled:opacity-50"
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-muted-foreground hover:text-accent"
                   disabled={busy}
                   onClick={() => onStart(torrent.id)}
                   aria-label="Start download"
                 >
                   <Play className="size-4" />
-                </button>
+                </Button>
               )
             ) : null}
-            <button
-              type="button"
-              className="inline-flex size-8 touch-manipulation items-center justify-center rounded-lg text-muted-foreground disabled:opacity-50"
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-muted-foreground hover:text-destructive"
               disabled={busy || isPromoting}
               onClick={() => onRemove(torrent.id)}
               aria-label="Remove torrent"
             >
               <Trash2 className="size-4" />
-            </button>
+            </Button>
           </div>
         </div>
 
